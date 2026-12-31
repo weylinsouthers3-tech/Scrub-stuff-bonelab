@@ -12,6 +12,7 @@ jobs:
         run: |
           unzip -o ScrubStuff*.zip ScrubStuff.cs
           sed -i '1i using Il2CppSLZ.Marrow;' ScrubStuff.cs
+          sed -i '1i using Page = BoneLib.BoneMenu.Page;' ScrubStuff.cs
           curl -sSfL -o BoneLib.zip https://github.com/yowchap/BoneLib/releases/download/v3.2.2/BoneLib.zip
           unzip -o BoneLib.zip Mods/BoneLib.dll
           cat > ScrubStuff.csproj <<'PROJ'
