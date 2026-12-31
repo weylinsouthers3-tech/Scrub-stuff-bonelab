@@ -10,7 +10,7 @@ jobs:
           dotnet-version: 8.0.x
       - name: Get files
         run: |
-          unzip -o ScrubStuff.zip ScrubStuff.cs
+          unzip -o ScrubStuff*.zip ScrubStuff.cs
           curl -sSfL -o BoneLib.zip https://github.com/yowchap/BoneLib/releases/download/v3.2.2/BoneLib.zip
           unzip -o BoneLib.zip Mods/BoneLib.dll
           cat > ScrubStuff.csproj <<'PROJ'
