@@ -1,0 +1,31 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Get files
+        run: |
+          unzip -o ScrubStuff.zip ScrubStuff.cs
+          curl -sSfL -o BoneLib.zip https://github.com/yowchap/BoneLib/releases/download/v3.2.2/BoneLib.zip
+          unzip -o BoneLib.zip Mods/BoneLib.dll
+          cat > ScrubStuff.csproj <<'PROJ'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup><TargetFramework>net6.0</TargetFramework></PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="LavaGang.MelonLoader" Version="0.6.6" />
+              <PackageReference Include="Bonelab.GameLibs.Steam" Version="6.0.0" />
+              <Reference Include="Mods/BoneLib.dll" />
+            </ItemGroup>
+          </Project>
+          PROJ
+      - run: dotnet build ScrubStuff.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScrubStuff-dll
+          path: out/ScrubStuff.dll
+        
