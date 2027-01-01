@@ -443,6 +443,6 @@ namespace ScrubStuff
             foreach (Drop d in drops) if (d.Obj != null) Object.Destroy(d.Obj);
             drops.Clear(); runners.Clear(); wounds.Clear(); pools.Clear();
             handBlood[0] = handBlood[1] = footBlood = 0;
-        }
+        }s.Puppet.muscleWeight = s.Muscle * Mathf.Lerp(0.2f, 1f, k);
     }
 }
