@@ -129,7 +129,7 @@ namespace ScrubStuff
             Stumble s = stumbles.Find(x => x.Puppet == puppet);
             if (s == null)
             {
-                s = new Stumble { Brain = brain, Puppet = puppet, Pin = puppet.pinWeight, Muscle = puppet.muscleWeight };
+                s = new Stumble { Brain = brain, Puppet = puppet, Muscle = puppet.muscleWeight };
                 stumbles.Add(s);
             }
             s.Time = 0f;
@@ -143,8 +143,8 @@ namespace ScrubStuff
                 if (s.Puppet == null) { stumbles.RemoveAt(i); continue; }
                 s.Time += dt;
                 float k = Mathf.Clamp01((s.Time - 0.35f) / 1.4f);   // loose, then slowly regain balance
-                s.Puppet.pinWeight = s.Pin * Mathf.Lerp(0.15f, 1f, k);
-                s.Puppet.muscleWeight = s.Muscle * Mathf.Lerp(0.55f, 1f, k);
+                
+                
                 if (k >= 1f) stumbles.RemoveAt(i);
             }
         }
